@@ -1,0 +1,21 @@
+{
+  "_help": "The only sources the agent may trust. Subdomains are allowed. paths: only these path prefixes are allowed. deny: blocked path prefixes (forums inside a good site). Only a person changes this list, through a PR.",
+  "standards": {
+    "cwe.mitre.org": {}, "capec.mitre.org": {}, "attack.mitre.org": {},
+    "owasp.org": {}, "nist.gov": {}, "cisa.gov": {}, "cve.org": {}, "first.org": {},
+    "rfc-editor.org": {}, "datatracker.ietf.org": {}, "w3.org": {}
+  },
+  "advisories": {
+    "github.com": {"paths": ["/advisories/", "/OWASP/"]},
+    "osv.dev": {}, "rustsec.org": {}, "pkg.go.dev": {"paths": ["/vuln/"]}
+  },
+  "official_docs": {
+    "nextjs.org": {"paths": ["/docs"]}, "react.dev": {}, "nodejs.org": {}, "typescriptlang.org": {}, "authjs.dev": {},
+    "developer.mozilla.org": {}, "keycloak.org": {}, "redis.io": {}, "postgresql.org": {}, "docs.min.io": {},
+    "docs.python.org": {}, "docs.djangoproject.com": {}, "go.dev": {}, "doc.rust-lang.org": {},
+    "docs.oracle.com": {}, "docs.spring.io": {}, "kotlinlang.org": {"paths": ["/docs"]},
+    "learn.microsoft.com": {"deny": ["/answers", "/en-us/answers", "/ru-ru/answers"]},
+    "php.net": {}, "laravel.com": {"paths": ["/docs"]}, "guides.rubyonrails.org": {}, "developer.apple.com": {"paths": ["/documentation"]},
+    "developer.android.com": {}, "kubernetes.io": {"paths": ["/docs"]}, "docs.docker.com": {}, "docs.github.com": {}
+  }
+}

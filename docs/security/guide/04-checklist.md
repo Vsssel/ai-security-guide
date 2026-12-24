@@ -13,7 +13,7 @@
 
 - **Scanners.** Semgrep, Gitleaks and OSV-Scanner find common bugs consistently on every run. The agent is more useful where meaning matters: permissions, isolation between organizations, business rules.
 - **Testing the running system.** Code does not show server, cloud or network settings.
-- **A pentest or a person.** Two runs can give different findings. An empty report does not mean the code is secure.
+- **A pentest or a person.** Two runs can give different findings, so use `/security-audit` for risky areas. An empty report does not mean the code is secure.
 
 ## How to tell whether the agent is useful
 

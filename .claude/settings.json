@@ -1,13 +1,22 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python3 .claude/security/sources.py *)"
+      "Bash(python3 .claude/security/sources.py *)",
+      "Bash(python3 .claude/security/code.py *)"
     ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(./**/.env)",
-      "Read(./**/.env.*)"
+      "Read(./**/.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./**/*.p12)",
+      "Read(./**/*.pfx)",
+      "Read(./**/*.jks)",
+      "Read(./**/id_rsa)",
+      "Read(./**/id_ed25519)",
+      "Read(./**/id_ecdsa)"
     ]
   }
 }

@@ -3,3 +3,5 @@ __pycache__/
 .env
 .env.*
 .claude/settings.local.json
+# Reports name unfixed bugs
+docs/security/reports/*.md

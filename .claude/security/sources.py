@@ -6,10 +6,14 @@
   sources.py osv npm next 14.1.0            known vulnerabilities in a package version
   sources.py check REPORT.md [--offline]    checks the code, links and quotes in a report
 """
-import html, json, re, sys, urllib.error, urllib.request
-from html.parser import HTMLParser
-from pathlib import Path
-from urllib.parse import urlsplit
+import sys
+sys.path.append(sys.path.pop(0))  # a file planted next to this one must not replace a standard module
+import html, json, re, urllib.error, urllib.request  # noqa: E402
+from html.parser import HTMLParser  # noqa: E402
+from pathlib import Path  # noqa: E402
+from urllib.parse import urlsplit  # noqa: E402
+
+from kit_paths import secret  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -20,6 +24,11 @@ HOSTS = {h: r for k, g in CONFIG.items() if not k.startswith("_") for h, r in g.
 CONFIRMED = ["CWE", "OWASP", "Severity", "Location", "Data flow", "Why it is a vulnerability",
              "Fix", "Sources", "Confidence"]
 SUSPECT = ["CWE", "Location", "What to check", "Sources"]
+# An address or a package name leaves this computer, so there must be little room in it for anything else
+MAX_URL = 200
+PACKAGE = re.compile(r"[@A-Za-z0-9][A-Za-z0-9._/:@-]{0,99}")
+VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+~_-]{0,39}")
+ECOSYSTEMS = {"npm", "PyPI", "Go", "Maven", "crates.io", "NuGet", "Packagist", "RubyGems"}
 
 
 def allowed(url):
@@ -31,6 +40,8 @@ def allowed(url):
     if u.scheme != "https" or u.username or u.password or port not in (None, 443):
         return False
     host = (u.hostname or "").lower()
+    if u.query or len(url) > MAX_URL:
+        return False
     if ".." in u.path or "%2e" in u.path.lower() or "\\" in url:
         return False
     for domain, rule in HOSTS.items():
@@ -120,6 +131,9 @@ def read(url, word=None):
 
 
 def osv(eco, name, version):
+    if eco not in ECOSYSTEMS or not PACKAGE.fullmatch(name) or not VERSION.fullmatch(version):
+        print("ERROR: give an ecosystem, a package name and one exact version")
+        return 1
     body = json.dumps({"package": {"ecosystem": eco, "name": name}, "version": version}).encode()
     req = urllib.request.Request("https://api.osv.dev/v1/query", body, {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=25) as r:
@@ -165,7 +179,8 @@ def check_code(text, err):
         return err("'Location' needs a line like `path:line` — `code`")
     for path, line, code in places:
         f = (ROOT / path).resolve()
-        if not f.is_relative_to(ROOT) or not f.is_file():
+        # The same answer for a secret file as for a missing one: "not on this line" would confirm guesses
+        if secret(Path(path).name) or secret(f.name) or not f.is_relative_to(ROOT) or not f.is_file():
             err(f"file {path} is not in the project")
             continue
         lines = f.read_text("utf-8", "replace").splitlines()
